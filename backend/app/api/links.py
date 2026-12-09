@@ -1,6 +1,7 @@
 from app.schemas.schemas import SaveLinkRequest
 from app.database.database import get_db
 from app.models.models import SavedLink
+from app.services.thumbnails import download_thumbnail
 
 from fastapi import APIRouter
 from fastapi import Depends
@@ -29,6 +30,12 @@ def save_url(
     db.commit()
 
     db.refresh(new_link)
+
+    if data.thumbnail_url:
+        t = download_thumbnail(data.thumbnail_url, new_link.id)
+        if t:
+            new_link.thumbnail_path = t
+            db.commit()
 
     return {
         "success": True,

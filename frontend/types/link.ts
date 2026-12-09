@@ -7,4 +7,5 @@ export type Link = {
   thumbnail_url: string | null;
   tags: string[];
   saved_at: string;
+  thumbnail_path: string | null;
 };
