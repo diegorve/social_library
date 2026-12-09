@@ -23,3 +23,6 @@ frontend/.next/
 .env
 .env.*
 !.env.example
+
+# Data
+backend/media/

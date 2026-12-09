@@ -55,3 +55,8 @@ class SavedLink(Base):
         DateTime(timezone=True),
         server_default=func.now()
     )
+
+    thumbnail_path = Column(
+        Text,
+        nullable=True
+    )
