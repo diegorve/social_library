@@ -47,7 +47,7 @@ export default function SearchableLibrary({
             onChange={(e) => setSearch(e.target.value)}
             className="w-full border rounded-lg p-3 mb-6"
         />
-        <p className="mb-4, text-gray-500"
+        <p className="mb-4 text-gray-500"
 >           {filteredLinks.length} resultados
         </p>
         
@@ -58,8 +58,8 @@ export default function SearchableLibrary({
                     onClick={() => toggleTag(tag)}
                     className={
                         selectedTags.includes(tag)
-                        ? "px-3 py-1 rounded-full bg-blue-600 text-white"
-                        : "px-3 py-1 rounded-full bg-gray-200"
+                        ? "px-3 py-1 rounded-full bg-blue-600 text-white dark:bg-blue-500"
+                        : "px-3 py-1 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200"
                     }
                 >
                     {tag}
