@@ -7,13 +7,16 @@ export default function LibraryCard({
   link: Link;
   onClick: () => void;
 }) {
+  
+  const imageSrc = link.thumbnail_path ? `http://localhost:8000/media/${link.thumbnail_path}` : link.thumbnail_url;
+
   return (
     <div className="border rounded-lg overflow-hidden shadow-sm bg-white cursor-pointer" onClick={onClick}>
 
         <div className="h-40 bg-gray-200 flex items-center justify-center">
-            {link.thumbnail_url ? (
+            {imageSrc ? (
                 <img
-                    src={link.thumbnail_url}
+                    src={imageSrc}
                     alt={link.title}
                     className="object-cover w-full h-full"
                 />
