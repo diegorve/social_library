@@ -11,9 +11,9 @@ export default function LibraryCard({
   const imageSrc = link.thumbnail_path ? `http://localhost:8000/media/${link.thumbnail_path}` : link.thumbnail_url;
 
   return (
-    <div className="border rounded-lg overflow-hidden shadow-sm bg-white cursor-pointer" onClick={onClick}>
+    <div className="border rounded-lg overflow-hidden shadow-sm bg-white cursor-pointer dark:bg-gray-800 dark:border-gray-700" onClick={onClick}>
 
-        <div className="h-40 bg-gray-200 flex items-center justify-center">
+        <div className="h-40 bg-gray-200 flex items-center justify-center dark:bg-gray-700">
             {imageSrc ? (
                 <img
                     src={imageSrc}
@@ -31,7 +31,7 @@ export default function LibraryCard({
             </h2>
 
             {link.description && (
-                <p className="text-gray-500 line-clamp-3 text-sm">
+                <p className="text-gray-500 line-clamp-3 text-sm dark:text-gray-400">
                     {link.description}
                 </p>
             )}
@@ -40,18 +40,18 @@ export default function LibraryCard({
                 {link.tags.map((tag) => (
                     <span
                         key={tag}
-                        className="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded"
+                        className="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-blue-800 dark:text-blue-100"
                     >
                         {tag}
                     </span>
                 ))}
             </div>
 
-            <p className="text-gray-500">
+            <p className="text-gray-500 dark:text-gray-400">
                 {link.platform}
             </p>
 
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
                 {new Date(link.saved_at).toLocaleDateString()}
             </p>
         </div>

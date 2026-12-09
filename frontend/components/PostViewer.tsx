@@ -30,11 +30,11 @@ export default function PostViewer({
             
             <div 
                 onClick={(e) => e.stopPropagation()}
-                className="relative bg-white rounded-lg p-4 w-full max-w-lg"
+                className="relative bg-white rounded-lg p-4 w-full max-w-lg dark:bg-gray-900"
             >
                 <button
                     onClick={onClose}
-                    className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+                    className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
                 >
                     Cerrar
                 </button>
