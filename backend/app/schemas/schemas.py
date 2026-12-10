@@ -10,3 +10,6 @@ class SaveLinkRequest(BaseModel):
     saved_at: datetime
     thumbnail_url: str | None = None
     description: str | None = None
+
+class UpdateTagsRequest(BaseModel):
+    tags: List[str]

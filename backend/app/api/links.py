@@ -1,10 +1,11 @@
-from app.schemas.schemas import SaveLinkRequest
+from app.schemas.schemas import SaveLinkRequest, UpdateTagsRequest
 from app.database.database import get_db
 from app.models.models import SavedLink
 from app.services.thumbnails import download_thumbnail
 
 from fastapi import APIRouter
 from fastapi import Depends
+from fastapi import HTTPException
 
 from sqlalchemy.orm import Session
 
@@ -49,3 +50,18 @@ def get_links(
     links = db.query(SavedLink).all()
     return links
 
+@router.patch("/links/{link_id}")
+def update_tags(
+    link_id: int,
+    data: UpdateTagsRequest,
+    db: Session = Depends(get_db)
+):
+    link = db.get(SavedLink, link_id)
+    if not link:
+        raise HTTPException(status_code=404, detail="Publicación no encontrada")
+
+    link.tags = data.tags
+    db.commit()
+    db.refresh(link)
+
+    return link
