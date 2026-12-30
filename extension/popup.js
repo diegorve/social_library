@@ -1,4 +1,31 @@
-console.log("cargado");
+const API_URL = "http://localhost:8000";
+
+async function loadTags() {
+  const container = document.getElementById("tags");
+
+  try {
+    const response = await fetch(`${API_URL}/tags`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    const tags = await response.json();
+
+    for (const tag of tags) {
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.name = "tag";
+      checkbox.value = tag.name;
+
+      const label = document.createElement("label");
+      label.append(checkbox, tag.name);
+      container.append(label);
+    }
+  } catch (error) {
+    console.error(error);
+    container.innerText = "No se pudieron cargar las etiquetas. ¿Está encendido el backend?";
+  }
+}
+
+loadTags();
 
 function parseInstagramUrl(rawUrl) {
     const url = new URL(rawUrl);
