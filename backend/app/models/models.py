@@ -60,3 +60,18 @@ class SavedLink(Base):
         Text,
         nullable=True
     )
+
+class Tag(Base):
+    __tablename__ = "tags"
+
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
+
+    name = Column(
+        Text,
+        nullable=False,
+        unique=True
+    )
