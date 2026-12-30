@@ -47,7 +47,7 @@ def save_url(
 def get_links(
     db: Session = Depends(get_db)
 ):
-    links = db.query(SavedLink).all()
+    links = db.query(SavedLink).order_by(SavedLink.id).all()
     return links
 
 @router.patch("/links/{link_id}")
